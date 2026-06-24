@@ -1,0 +1,41 @@
+[project]
+name = "ritornello"
+version = "0.0.0"
+description = "A fluent Python library for procedural map and level generation."
+readme = "ritornello-design.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "John Matter", email = "jmatter4@gmail.com" }]
+keywords = ["procedural-generation", "pcg", "roguelike", "maps", "noise"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Games/Entertainment",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = [
+    "matplotlib>=3.10.9",
+    "numba>=0.65.1",
+    "numpy>=2.4.6",
+    "opensimplex>=0.4.5.1",
+    "scipy>=1.17.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ritornello"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
