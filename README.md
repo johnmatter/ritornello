@@ -41,8 +41,9 @@ uv run pytest           # 152 tests
 - **Dungeon ops** — `.rooms()`, `.connect(corridor=...)`
 - **Distance fields** — `.dijkstra(goals, weights)` + `.trace()` for
   gradient-descent paths on any scalar field
-- **Erosion** — `.erode()` hydraulic droplet simulation (numba-JIT, ~95× over
-  pure Python), emitting `flow` (river network) and `sediment` byproducts
+- **Erosion** — `.erode()` hydraulic droplet simulation (numba-JIT, ~90× over
+  pure Python — see [Benchmark](#benchmark)), emitting `flow` (river network)
+  and `sediment` byproducts
 - **Hydrology** — `.flood(sea_level)` Priority-Flood basin filling (oceans +
   inland lakes in one pass)
 - **Scoping** — `.where()` (sticky mask scope), `.foreach(region=...)`
@@ -50,6 +51,28 @@ uv run pytest           # 152 tests
 - **Placement & render** — `.scatter(layer, n, where=...)`, `.render()`
 
 Every `World` is **bit-deterministic per seed**.
+
+## Benchmark
+
+The erosion hot loop is numba-JIT compiled. To see the speedup over the same
+kernels running as pure Python, run the committed benchmark:
+
+```bash
+uv run python benchmarks/erosion_bench.py
+```
+
+It times `hydraulic_erode` on a fixed 256×256 field with a fixed seed under two
+regimes — JIT as it ships, and pure Python via a `NUMBA_DISABLE_JIT=1`
+subprocess — and prints the ratio:
+
+```
+grid 256×256, 10,000 droplets, seed 20260624, best of 3
+JIT speedup: 91.5× (pure 2223.2 ms → jit 24.3 ms)
+```
+
+(Absolute timings vary by machine; the ratio is the stable number.) A loose
+regression guard lives in `tests/test_benchmark.py`, deselected from the
+default suite — run it with `uv run pytest -m benchmark`.
 
 ## Where to look next
 

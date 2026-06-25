@@ -38,4 +38,7 @@ packages = ["src/ritornello"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra"
+addopts = "-ra -m 'not benchmark'"
+markers = [
+    "benchmark: slow, opt-in performance checks; deselected by default (run with -m benchmark)",
+]
